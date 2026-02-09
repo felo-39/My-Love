@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gloria, Be My Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6eb;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url('her-photo.jpg') center/cover no-repeat;
+      opacity: 0.25;
+      z-index: -1;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 { color: #e6005c; }
+    p { color: #444; line-height: 1.5; font-size: 15px; }
+    .love-message { margin: 15px 0; font-size: 14px; line-height: 1.5; color: #555; }
+
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes { background: #e6005c; color: white; }
+    .no { background: #ddd; }
+
+    .message { margin-top: 15px; font-size: 16px; display: none; }
+
+    .float {
+      position: absolute;
+      font-size: 24px;
+      animation: rise 4s linear forwards;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* final screen */
+    .final {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .final.show { opacity: 1; pointer-events: auto; }
+
+    .final .box {
+      background: rgba(255,255,255,0.95);
+      padding: 2.5rem 3rem;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+    .final h2 {
+      color: #e6005c;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <audio id="song" src="song.mp3"></audio>
+
+  <div class="card">
+    <h1>Gloria ❤️</h1>
+    <p>Would you do me the honor of being my Valentine?</p>
+    <div class="love-message">
+      Hey love, I have really tried to go for something extraordinary this year, but I couldn't think of one. I know this distance between us makes you feel forgotten, but I'm going to try everything I can to make you feel loved. This is just but the beginning, more is yet to come. I have something prepared for you when we meet, but first, accept my request.
+    </div>
+
+    <button class="yes" onclick="yesClick()">Yes 💖</button>
+    <button class="no" onclick="noClick()">No 😢</button>
+
+    <div id="yesMsg" class="message">You just made me the happiest person alive 🥰</div>
+    <div id="noMsg" class="message">😢 It’s okay. Please give me a chance — I promise you won’t regret it.</div>
+  </div>
+
+  <div class="final" id="finalScreen">
+    <div class="box">
+      <h2>I can’t wait to see you</h2>
+      <div style="font-size:1.4rem">❤️ ❤️ ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.getElementById('yesMsg').style.display = 'block';
+      document.getElementById('noMsg').style.display = 'none';
+      const music = document.getElementById('song');
+      music.play();
+      for (let i = 0; i < 25; i++) {
+        createFloat('❤️');
+        createFloat('🌹');
+        createFloat('🎉');
+      }
+      setTimeout(() => {
+        document.getElementById('finalScreen').classList.add('show');
+        for (let i = 0; i < 25; i++) createFloat('❤️');
+      }, 1500);
+    }
+
+    function noClick() {
+      document.getElementById('noMsg').style.display = 'block';
+      document.getElementById('yesMsg').style.display = 'none';
+    }
+
+    function createFloat(symbol) {
+      const el = document.createElement('div');
+      el.className = 'float';
+      el.innerText = symbol;
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.bottom = '0px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+  </script>
+
+</body>
+</html>
